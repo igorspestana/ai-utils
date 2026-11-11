@@ -15,7 +15,7 @@ Princípio central: um bom teste não é aquele que passa quando a implementaç�
 
 ## Workflow
 1. Ler `entenda_o_objetivo_do_pr` e validar se é número ou URL de PR; se for branch ou outro formato, retornar erro pedindo número/URL.
-2. Executar `gh pr view <identificador> --comments --json title,body,files,author,baseRefName,headRefName,labels,reviewRequests,reviews` para obter contexto do PR.
+2. Executar `gh pr view <identificador> --json title,body,files,author,baseRefName,headRefName,labels,reviewRequests,reviews,comments` para obter contexto do PR. O campo `comments` inclui os comentários sem combinar as opções incompatíveis `--comments` e `--json`.
 3. Executar `gh pr diff <identificador>` para analisar código e testes no diff real.
 4. Se o `gh` falhar por acesso à API ou sandbox, repetir com permissão elevada quando disponível antes de abandonar a análise.
 5. Se o `gh` retornar erro de autenticação, interromper imediatamente e informar apenas que o `gh` não está autenticado.

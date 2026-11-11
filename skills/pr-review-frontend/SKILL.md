@@ -13,7 +13,7 @@ Executar um review técnico estruturado para mudanças de frontend usando `refer
 
 ## Workflow
 1. Ler `entenda_o_objetivo_do_pr` e validar se é número ou URL de PR; se for branch ou outro formato, retornar erro pedindo número/URL.
-2. Antes de qualquer outra análise, executar `gh pr view <identificador> --comments --json title,body,files,author,baseRefName,headRefName,labels,reviewRequests,reviews` para obter contexto do PR.
+2. Antes de qualquer outra análise, executar `gh pr view <identificador> --json title,body,files,author,baseRefName,headRefName,labels,reviewRequests,reviews,comments` para obter contexto do PR, incluindo os comentários no campo JSON `comments`.
 3. Se tiver problema no sandbox e o `gh` falhar por acesso à API, então repita fora do sandbox para obter o contexto do PR antes de revisar o diff.
 4. Se o `gh` retornar erro de autenticação ou problema no sandbox eleve o provilegio, interromper imediatamente e informar apenas que o `gh` não está autenticado.
 5. Se a consulta ao `gh` falhar por outro motivo, interromper a análise e informar o motivo; não inferir o objetivo do PR sem esse passo.
