@@ -1,12 +1,12 @@
 ---
 name: pr-review-frontend
-description: Revisa PRs com foco em frontend usando a checklist review-frontend.txt e o `gh` para entender o PR a partir do identificador, URL ou branch. Use quando o usuário pedir review de PR frontend, revisão técnica orientada por checklist de UI/UX, ou validação de riscos de acessibilidade, responsividade, performance, segurança e consistência visual com contexto extraído do GitHub.
+description: Revisa PRs com foco em frontend usando a referência de critérios frontend e o `gh` para entender o PR a partir do número ou URL. Use quando o usuário pedir review de PR frontend, revisão técnica orientada por checklist de UI/UX, ou validação de riscos de acessibilidade, responsividade, performance, segurança e consistência visual com contexto extraído do GitHub.
 ---
 
 # PR Review Frontend Checklist
 
 ## Objetivo
-Executar um review técnico estruturado para mudanças de frontend usando `references/review-frontend.txt` como checklist base, ancorando a análise no valor de `Entenda o objetivo do PR:` e no contexto obtido via `gh pr view`.
+Executar um review técnico estruturado para mudanças de frontend usando `references/review-checklist.md` como referência de critérios, ancorando a análise no identificador informado e no contexto obtido via `gh pr view`.
 
 ## Entrada
 - `entenda_o_objetivo_do_pr` (obrigatório; deve ser número ou URL do PR)
@@ -19,7 +19,7 @@ Executar um review técnico estruturado para mudanças de frontend usando `refer
 5. Se a consulta ao `gh` falhar por outro motivo, interromper a análise e informar o motivo; não inferir o objetivo do PR sem esse passo.
 6. Salvar um resumo enxuto do PR extraído do `gh` em `agent-artifacts/pr-review-frontend/<identificador-sanitizado>/gh-pr-summary.md`.
 7. Resumir a intenção do PR em uma frase usando o material do GitHub.
-8. Ler `references/review-frontend.txt` e aplicar os itens relevantes ao contexto.
+8. Ler `references/review-checklist.md` e aplicar os critérios relevantes ao diff e ao contexto, sem reproduzir a lista na resposta.
 9. Se houver `diff`, priorizá-lo acima de qualquer resumo ou contexto auxiliar.
 10. Verificar o fluxo do usuário, estados vazios, loading, erro e sucesso, além de acessibilidade, responsividade, performance, segurança no frontend, compatibilidade e consistência visual.
 11. Se houver `AGENTS.md` aplicável, validá-lo para os arquivos alterados.
@@ -28,7 +28,7 @@ Executar um review técnico estruturado para mudanças de frontend usando `refer
 14. Produzir review em PT-BR.
 
 ## Regras
-- Use `references/review-frontend.txt` como checklist canônica.
+- Use `references/review-checklist.md` como referência canônica de critérios.
 - Use `gh pr view` como fonte primária de contexto do PR.
 - Não aceitar branch como identificador de PR.
 - Não inventar detalhes não observáveis.

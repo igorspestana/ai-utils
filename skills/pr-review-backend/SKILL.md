@@ -6,7 +6,7 @@ description: Revisa PRs usando a checklist de review.txt e o `gh` para entender 
 # PR Review Backend
 
 ## Objetivo
-Executar um review técnico estruturado usando `references/review.txt` como checklist base, ancorando a análise no valor de `Entenda o objetivo do PR:` e no contexto obtido via `gh pr view`.
+Executar um review técnico estruturado usando `references/review-checklist.md` como referência de critérios, ancorando a análise no identificador informado e no contexto obtido via `gh pr view`.
 
 ## Entrada
 - `entenda_o_objetivo_do_pr` (obrigatório; deve ser número ou URL do PR)
@@ -18,17 +18,17 @@ Executar um review técnico estruturado usando `references/review.txt` como chec
 4. Se a consulta ao `gh` falhar por outro motivo, interromper a análise e informar o motivo; não inferir o objetivo do PR sem esse passo.
 5. Salvar um resumo enxuto do PR extraído do `gh` em `agent-artifacts/pr-review-backend/<identificador-sanitizado>/gh-pr-summary.md`.
 6. Resumir a intenção do PR em uma frase usando o material do GitHub.
-7. Ler `references/review.txt` e aplicar os itens relevantes ao contexto.
+7. Ler `references/review-checklist.md` e aplicar os critérios relevantes ao diff e ao contexto, sem reproduzir a lista na resposta.
 8. Se houver `diff`, priorizá-lo acima de qualquer resumo ou contexto auxiliar.
-9. Verificar objetivo, regras de negócio, lógica, edge cases, `null`/`Optional`, exceptions, arquitetura, performance, segurança, testes, compatibilidade, logs, DTOs, responsabilidades, duplicação, clareza e manutenção.
-9a. Quando o diff introduzir ou alterar coordenação concorrente via banco, executar a análise de locks, índice e cobertura concorrente definida na checklist.
+9. Verificar objetivo, regras de negócio, lógica, casos de borda, valores ausentes, erros, arquitetura, performance, segurança, testes, compatibilidade, logs, DTOs, responsabilidades, duplicação, clareza e manutenção.
+9a. Quando o diff introduzir ou alterar coordenação concorrente via armazenamento, aplicar os critérios de concorrência pertinentes e, para locks em banco SQL, as verificações específicas da referência.
 10. Se houver `AGENTS.md` aplicável, validá-lo para os arquivos alterados.
 11. Classificar achados por severidade e registrar evidência objetiva.
 12. Se o contexto for insuficiente, declarar a limitação e evitar conclusões não suportadas.
 13. Produzir review em PT-BR.
 
 ## Regras
-- Use `references/review.txt` como checklist canônica.
+- Use `references/review-checklist.md` como referência canônica de critérios.
 - Use `gh pr view` como fonte primária de contexto do PR.
 - Não aceitar branch como identificador de PR.
 - Não inventar detalhes não observáveis.
