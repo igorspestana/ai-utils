@@ -37,6 +37,8 @@ Executar um review técnico estruturado usando `references/review.txt` como chec
 - Se não houver `diff` suficiente, deixar explícito que a revisão é parcial.
 - Registrar caminhos relativos quando citar arquivos.
 - Manter linguagem direta, objetiva e técnica.
+- Escrever comentários respeitosos e acionáveis, explicando o risco; apresentar incertezas como perguntas.
+- Priorizar problemas com impacto concreto e não tratar preferências pessoais de estilo como bloqueios.
 
 ## Template do Resumo do GH
 Preencher `agent-artifacts/pr-review-backend/<identificador-sanitizado>/gh-pr-summary.md` com:

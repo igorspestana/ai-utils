@@ -333,3 +333,6 @@
 333. Avalie se existe repetição de código, possibilidade de utilizar enum e código legível 
 334. Avalie se a solução tem boa modularidade, acoplamento controlado entre componentes
 335. Verfique se a implementação contradiz diretrizes do AGENTS.md
+336. Para mudanças incompatíveis em componentes ou contratos compartilhados, verifique se há um caminho de migração adequado para os consumidores afetados.
+337. Verifique se as asserções dos testes comprovam os requisitos e os casos de borda; identifique loops ou ramificações que dificultem compreender os cenários.
+338. Destaque para atenção de revisores experientes, conforme as práticas do projeto, mudanças relevantes em componentes compartilhados, contratos de API, dependências, acessibilidade, segurança ou caminhos críticos de performance.

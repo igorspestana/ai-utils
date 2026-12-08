@@ -119,3 +119,7 @@
 113. Avalie se a solução tem boa modularidade, acoplamento controlado entre componentes
 114. Verifique métodos sem uso (dead code)
 115. Verfique se a implementação contradiz diretrizes do AGENTS.md
+116. Avalie efeitos indiretos das mudanças em outros componentes e consumidores de APIs.
+117. Para mudanças incompatíveis, verifique se há um caminho de migração adequado para os consumidores afetados.
+118. Verifique se as asserções dos testes comprovam os requisitos e os casos de borda; identifique loops ou ramificações que dificultem compreender os cenários.
+119. Destaque para atenção de revisores experientes, conforme as práticas do projeto, alterações em esquema de banco, contratos de API, dependências relevantes, caminhos críticos de performance e funcionalidades sensíveis à segurança.
