@@ -1,10 +1,10 @@
 ---
-title: "Geração de Diagrama C4"
-description: "Prompt para gerar diagramas C4 em PlantUML com foco em contexto brasileiro."
-author: "<autor>"
-last_updated: "2025-11-03"
-tags: ["engineering", "architecture", "c4", "plantuml"]
-target_models: ["gpt-4o"]
+title: "Geração de diagrama C4"
+description: "Gera diagramas C4 em PlantUML com contexto, integrações e volumes informados para um sistema."
+author: "igorspestana"
+last_updated: "2026-12-08"
+tags: ["engenharia", "arquitetura", "c4", "plantuml"]
+target_models: ["agnóstico"]
 inputs:
   - name: "nivel"
     required: true

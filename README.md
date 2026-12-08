@@ -13,23 +13,21 @@ Repositório para reunir prompts e agent skills curados e reutilizáveis para di
 ./
 ├─ README.md
 ├─ prompts/
-│  ├─ engineering/
-│  │  ├─ architecture/
-│  │  ├─ code-review/
-│  │  ├─ refactoring/
-│  │  └─ debugging/
-│  ├─ product/
-│  ├─ design/
-│  ├─ data-ml/
-│  ├─ marketing-seo/
-│  └─ writing/
+│  ├─ code-review.md
+│  ├─ generate-c4.md
+│  ├─ generate-implementation-plan.md
+│  └─ generate-rfc.md
 ├─ skills/
+│  ├─ third-party/
+│  │  ├─ matt-pocock/
+│  │  └─ sentry/
 └─ templates/
    └─ prompt-template.md         # Modelo para novos prompts
 ```
 
-- Coloque novos prompts dentro de `prompts/<categoria>/`.
-- Coloque novas skills dentro de `skills/<nome-da-skill>/` (ou em um grupo, como `skills/pr-review/`).
+- Coloque novos prompts diretamente em `prompts/<nome-do-prompt>.md`.
+- Coloque skills autorais dentro de `skills/<nome-da-skill>/` (ou em um grupo, como `skills/pr-review/`).
+- Coloque skills de terceiros em `skills/third-party/<autor>/<nome-da-skill>/` e registre a autoria e a origem neste README.
 - Use nomes de arquivo e pastas descritivos em `kebab-case` (ex.: `feature-spec-outline.md`, `pr-description/`).
 
 ## Recomendações para organização em projetos
@@ -50,7 +48,7 @@ my-app/
 
 ## Skills
 
-Agent skills em `skills/` para fluxos de PR, review e handoff técnico. Cada skill vive em uma pasta com `SKILL.md` (e, quando necessário, `agents/`, `assets/`, `references/` e `scripts/`).
+Agent skills em `skills/` para fluxos de PR, review e handoff técnico. Skills autorais ficam diretamente em `skills/`; skills de terceiros ficam em `skills/third-party/<autor>/`. Cada skill vive em uma pasta com `SKILL.md` (e, quando necessário, `agents/`, `assets/`, `references/` e `scripts/`).
 
 | Skill | Caminho | Uso |
 | --- | --- | --- |
@@ -64,11 +62,21 @@ Agent skills em `skills/` para fluxos de PR, review e handoff técnico. Cada ski
 | PR Splitter | `skills/pr-splitter/` | Divide branch grande já implementada em PRs menores |
 | Review Reply Comments | `skills/review-reply-comments/` | Rascunhos de comentários inline (Conventional Comments) |
 
+### Skills de terceiros
+
+Estas skills foram criadas por terceiros e copiadas para este repositório. Os links apontam para as fontes originais.
+
+| Skill | Autor | Caminho local | Origem |
+| --- | --- | --- | --- |
+| Grill Me | Matt Pocock | `skills/third-party/matt-pocock/grill-me/` | [mattpocock/skills — grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
+| Grilling | Matt Pocock | `skills/third-party/matt-pocock/grilling/` | [mattpocock/skills — grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
+| Find Bugs | Sentry | `skills/third-party/sentry/find-bugs/` | [getsentry/skills — find-bugs](https://github.com/getsentry/skills/tree/main/skills/find-bugs) |
+
 Para usar: abra o `SKILL.md` da skill desejada (ou aponte o agente para ela) e siga as entradas e o workflow descritos.
 
 ## Como usar
 ### Prompts
-1. Navegue pelas categorias em `prompts/`.
+1. Navegue pelos arquivos em `prompts/`.
 2. Abra o arquivo `.md` do prompt desejado.
 3. Copie e adapte conforme o seu contexto (edite as variáveis entre `< >` ou blocos YAML).
 
@@ -107,7 +115,7 @@ inputs:
 - Na prática, `.mdc` melhora a compatibilidade com agentes e templates do Cursor, preservando metadados, seções de instruções e blocos de código sem conflitos.
 
 ## Template para novos prompts
-Use o modelo abaixo ao criar um novo arquivo em `prompts/<categoria>/`.
+Use o modelo abaixo ao criar um novo arquivo em `prompts/<nome-do-prompt>.md`.
 
 ```markdown
 ---

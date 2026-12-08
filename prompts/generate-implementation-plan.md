@@ -1,12 +1,28 @@
-# Prompt para criar um plano de implementação
+---
+title: "Plano de implementação"
+description: >-
+  Use este prompt como ponto de partida para produzir um plano de implementação para outro sistema. Preencha os campos
+  entre colchetes e forneça os documentos de contexto disponíveis. Ele orienta a investigação e a organização do
+  trabalho; não prescreve as tecnologias, o backlog ou as decisões do sistema de referência. Forneça o RFC ou proposta,
+  contratos, modelo de dados, instruções do repositório, requisitos de qualidade, estado do código e backlog existente.
+  Informe também quem decide dependências externas e quais ambientes estão disponíveis para validação. Se escopo,
+  responsáveis ou datas ainda estiverem em descoberta, torne essas lacunas visíveis sem inventar compromissos.
+author: "igorspestana"
+last_updated: "2026-12-08"
+tags: ["engenharia", "planejamento", "implementação", "backlog"]
+target_models: ["agnóstico"]
+inputs:
+  - name: "contexto_do_sistema"
+    required: true
+    description: "Objetivos, estado atual, escopo, restrições e fontes de contexto disponíveis"
+  - name: "idioma_e_publico"
+    required: true
+    description: "Idioma e leitores do plano"
+  - name: "backlog_e_destino"
+    required: false
+    description: "Backlog existente e local desejado para o plano, se houver"
+---
 
-Use o prompt abaixo como ponto de partida para produzir um plano de implementação para outro sistema. Preencha os campos
-entre colchetes e forneça os documentos de contexto disponíveis. O prompt orienta a investigação e a organização do
-trabalho; ele não prescreve as tecnologias, o backlog ou as decisões do sistema de referência.
-
-## Prompt reutilizável
-
-```text
 Atue como uma pessoa responsável por transformar uma proposta de sistema em um plano de implementação claro,
 executável e verificável, em colaboração com produto, desenvolvimento, plataforma e operação.
 
@@ -197,11 +213,4 @@ Confira se:
 
 Entregue o plano no local solicitado. Se o destino não foi informado, apresente o documento completo na resposta e
 recomende um caminho coerente com a organização de documentação existente.
-```
 
-## Orientação de uso
-
-Forneça o RFC ou proposta, contratos, modelo de dados, instruções do repositório, requisitos de qualidade, estado do
-código e backlog existente. Informe também quem pode decidir dependências externas e quais ambientes estão disponíveis
-para validação. Se escopo, responsáveis ou datas ainda estiverem em descoberta, o plano deve tornar essas lacunas
-visíveis sem inventar compromissos.

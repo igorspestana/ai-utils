@@ -1,12 +1,30 @@
-# Prompt para criar um RFC de arquitetura
+---
+title: "RFC de arquitetura"
+description: >-
+  Use este prompt como ponto de partida para produzir um RFC de arquitetura para outro sistema. Preencha os campos entre
+  colchetes e forneça os documentos de contexto disponíveis. Ele preserva a estrutura do RFC de referência como padrão
+  obrigatório, sem prescrever as tecnologias nem as decisões específicas daquele sistema. Forneça os documentos do
+  sistema, restrições conhecidas, responsáveis por decisões e o público do RFC. Se a arquitetura ainda estiver em
+  descoberta, explicite hipóteses e alternativas em vez de simular decisões já aprovadas.
+author: "igorspestana"
+last_updated: "2026-12-08"
+tags: ["engenharia", "arquitetura", "rfc", "design-de-sistemas"]
+target_models: ["agnóstico"]
+inputs:
+  - name: "contexto_do_sistema"
+    required: true
+    description: "Problema, objetivos, atores, escopo, restrições e decisões existentes"
+  - name: "fontes_de_contexto"
+    required: false
+    description: "Repositório, documentação, contratos, modelos e infraestrutura disponíveis"
+  - name: "idioma_e_publico"
+    required: true
+    description: "Idioma e leitores do RFC"
+  - name: "destino"
+    required: false
+    description: "Caminho desejado para salvar o RFC, se houver"
+---
 
-Use o prompt abaixo como ponto de partida para produzir um RFC de arquitetura para outro sistema. Preencha os campos
-entre colchetes e forneça os documentos de contexto disponíveis. O prompt preserva a estrutura do RFC de referência
-como padrão obrigatório, sem prescrever as tecnologias nem as decisões específicas daquele sistema.
-
-## Prompt reutilizável
-
-```text
 Atue como arquiteto(a) de software e engenheiro(a) responsável por produzir um RFC de arquitetura claro, verificável e
 útil para implementação e operação.
 
@@ -216,10 +234,4 @@ Antes de entregar, confira se:
 
 Entregue o RFC no local solicitado. Se o destino não foi informado, apresente o documento completo na resposta e
 recomende um caminho de arquivo coerente com a organização de documentação existente.
-```
 
-## Orientação de uso
-
-Para obter um resultado específico, forneça ao modelo os documentos do sistema, restrições conhecidas, responsáveis por
-decisões e o público do RFC. Se a arquitetura ainda estiver em descoberta, use o RFC para explicitar hipóteses e
-alternativas, não para simular decisões já aprovadas.
