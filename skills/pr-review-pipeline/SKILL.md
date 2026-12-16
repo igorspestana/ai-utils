@@ -7,6 +7,12 @@ description: Conduz uma revisão ponta a ponta de um pull request, incluindo tes
 
 Faça uma revisão abrangente e somente de leitura de um pull request. A entrada obrigatória é a URL ou o número do PR. Entregue evidências e rascunhos para revisão humana; não altere o código do PR nem publique comentários.
 
+## Entrada obrigatória
+
+- `pr` (obrigatória): URL ou número do pull request.
+- Se `pr` não for informado, peça ao usuário a URL ou o número e aguarde antes de iniciar a revisão. Não deduza o PR pela branch, pelo repositório ou pelo contexto da conversa.
+- Se o identificador informado não puder ser reconhecido como PR, peça um identificador válido antes de prosseguir.
+
 ## Fluxo
 
 Execute as etapas na ordem descrita. Não inicie uma etapa enquanto a anterior não tiver terminado.
@@ -20,7 +26,8 @@ Execute as etapas na ordem descrita. Não inicie uma etapa enquanto a anterior n
 2. **Executar o teste manual**
    - Leia a descrição do PR via `gh` e extraia o roteiro, pré-requisitos, passos e resultados esperados.
    - Prepare o ambiente necessário e execute o roteiro completo na versão confirmada. Registre passos, resultados observados e divergências por cenário.
-   - Se o roteiro estiver ausente, incompleto ou não puder ser executado, registre o que verificou e o impedimento. Não substitua o teste manual por análise de código ou testes automatizados; como esta etapa é obrigatória, interrompa a sequência e reporte a revisão como incompleta.
+   - Se não houver roteiro de teste manual no PR, registre que a etapa foi pulada porque não havia roteiro e prossiga para a revisão backend. Não invente passos nem substitua o teste manual por análise de código ou testes automatizados.
+   - Se o roteiro estiver incompleto ou não puder ser executado por um impedimento, registre o que verificou e o motivo. Interrompa a sequência e reporte a revisão como incompleta.
 
 3. **Revisar backend**
    - Execute integralmente a skill `pr-review-backend`, fornecendo a URL ou o número do PR. Registre achados e evidências.
@@ -59,4 +66,4 @@ Apresente:
 - Rascunhos inline para os achados mantidos, quando aplicável.
 - Limitações e etapas pendentes, se a revisão estiver incompleta.
 
-Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual completo tiver sido executado, as três revisões especializadas tiverem sido concluídas e todos os achados tiverem sido avaliados. Inclua um rascunho inline para cada achado mantido.
+Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual tiver sido executado ou a etapa tiver sido registrada como pulada por ausência de roteiro, as três revisões especializadas tiverem sido concluídas e todos os achados tiverem sido avaliados. Inclua um rascunho inline para cada achado mantido.
