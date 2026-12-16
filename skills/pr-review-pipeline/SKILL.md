@@ -48,9 +48,12 @@ Execute as etapas na ordem descrita. Não inicie uma etapa enquanto a anterior n
    - Para cada candidato, verifique as mudanças dos PRs relacionados na pilha. Se outro PR implementar uma solução que cobre o mesmo problema, mantenha o candidato no relatório como `coberto por outro PR`, sem apresentá-lo como falha pendente deste PR. Informe o link do PR que contém a solução e sua localização precisa: arquivo e linha ou trecho do diff; inclua commit ou referência equivalente se isso ajudar a localizar a mudança. Confirme a localização no diff desse PR. Se a solução estiver apenas descrita ou planejada, sem implementação verificável, registre-a como não resolvida e avalie o risco restante.
 
 7. **Preparar comentários inline**
-   - Se houver achados confirmados e acionáveis, execute `review-reply-comments` somente para esses itens, fornecendo contexto técnico, trechos do diff e localizações verificadas.
-   - Produza um rascunho por achado confirmado e acionável, identificando arquivo, linha, severidade e justificativa. Se não houver uma linha defensável, informe a limitação sem inventar localização.
-   - Não publique comentários durante a revisão. Se não houver achados confirmados e acionáveis, registre isso e dispense esta etapa; mantenha os demais candidatos no relatório com suas classificações.
+   - Antes de criar rascunhos, consulte as threads de review não resolvidas de cada PR correspondente via GitHub. Compare cada achado confirmado e acionável com o conteúdo e a localização das threads; compare o problema descrito, não apenas a linha, que pode ter mudado.
+   - Se uma thread aberta já apontar o mesmo problema, mantenha o achado no relatório, registre o link da thread, arquivo, linha e um resumo do comentário existente, e não crie um rascunho duplicado. Não responda, resolva nem altere a thread nesta etapa.
+   - Se a consulta às threads falhar, registre a limitação e não afirme que não há discussão existente. Marque quaisquer rascunhos como não verificados quanto a duplicidade.
+   - Para achados confirmados e acionáveis sem thread correspondente, execute `review-reply-comments` somente com esses itens e o contexto técnico, trechos do diff e localizações verificadas. Não passe a URL do PR nessa chamada: use os achados fornecidos para gerar novos rascunhos, sem entrar no fluxo de resposta a threads abertas.
+   - Produza um rascunho por achado confirmado e acionável sem discussão aberta correspondente, identificando arquivo, linha, severidade e justificativa. Se não houver uma linha defensável, informe a limitação sem inventar localização.
+   - Não publique comentários durante a revisão. Se não houver achados confirmados e acionáveis sem thread correspondente, registre isso e dispense a geração de rascunhos; mantenha todos os candidatos e threads correspondentes no relatório.
 
 ## Atualização do PR e condições de parada
 
@@ -73,11 +76,12 @@ Apresente:
 - Resultado do teste manual por cenário.
 - Resumo das três revisões especializadas.
 - Todos os achados candidatos, sem omissões, com origem, validade, relevância, evidências e justificativas; para cada candidato coberto por outro PR, inclua o link desse PR e o arquivo e linha ou trecho do diff onde a solução foi implementada.
+- Threads de review abertas que já apontem os mesmos achados, com link, arquivo, linha e resumo; declare quando não foi possível verificar threads.
 - Rascunhos inline somente para achados confirmados e acionáveis, quando aplicável.
 - Limitações e etapas pendentes, se a revisão estiver incompleta.
 
 O objetivo da explicação contextual é dar ao desenvolvedor o pano de fundo necessário para julgar se os achados gerados fazem sentido, mesmo quando ele não conhece todo o contexto do PR. Ela também deve deixar visível qual comportamento esperado e quais requisitos foram usados pela skill ao avaliar cada achado. Consulte a descrição do PR, issues e documentos vinculados, PRs relacionados na pilha, documentação relevante do repositório e o código dos componentes e fluxos afetados; não dependa apenas do resumo escrito pelo autor. Escreva com linguagem simples, objetiva e progressiva, explicando siglas ou conceitos específicos quando necessário. Baseie as afirmações em evidências, diferencie fatos observados de inferências e declare quando o contexto ou a estratégia não puderem ser confirmados. Apresente primeiro o contexto e depois os achados com suas avaliações, de modo que o desenvolvedor possa conferir se o julgamento é coerente.
 
-Se houver rascunhos inline, termine o relatório perguntando: `Quer que eu publique estes rascunhos como comentários inline nos PRs correspondentes?` Aguarde a resposta do usuário e não publique nada antes de uma confirmação explícita. Se o usuário confirmar, publique somente os rascunhos apresentados, nos PRs e localizações correspondentes; se não confirmar, não publique.
+Se houver rascunhos inline, termine o relatório perguntando: `Quer que eu publique estes rascunhos como comentários inline nos PRs correspondentes?` Aguarde a resposta do usuário e não publique nada antes de uma confirmação explícita. Se o usuário confirmar, consulte novamente as threads abertas e valide as localizações antes de publicar; publique somente rascunhos sem thread correspondente. Se uma thread correspondente tiver surgido, não duplique o comentário e informe o usuário. Se não for possível verificar as threads, não publique o rascunho afetado. Se o usuário não confirmar, não publique.
 
 Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual tiver sido executado ou a etapa tiver sido registrada como pulada por ausência de roteiro, as três revisões especializadas tiverem sido concluídas e todos os candidatos tiverem validade e relevância classificadas. Inclua um rascunho inline para cada achado confirmado e acionável.
