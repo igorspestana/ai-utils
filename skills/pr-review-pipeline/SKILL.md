@@ -1,0 +1,62 @@
+---
+name: pr-review-pipeline
+description: Conduz uma revisão ponta a ponta de um pull request, incluindo teste manual, revisões especializadas, avaliação dos achados e rascunhos de comentários inline. Use quando o usuário pedir uma revisão completa de PR.
+---
+
+# Complete PR Review
+
+Faça uma revisão abrangente e somente de leitura de um pull request. A entrada obrigatória é a URL ou o número do PR. Entregue evidências e rascunhos para revisão humana; não altere o código do PR nem publique comentários.
+
+## Fluxo
+
+Execute as etapas na ordem descrita. Não inicie uma etapa enquanto a anterior não tiver terminado.
+
+1. **Preparar a versão**
+   - Use `gh` para identificar o repositório, a branch de origem e o SHA mais recente do PR. Não presuma que o repositório ou a branch atuais correspondam ao PR.
+   - Confira o repositório local, a branch atual e o estado do worktree. Preserve a branch e todas as alterações preexistentes.
+   - Disponibilize a versão do PR sem sobrescrever trabalho local; use clone ou worktree separado se necessário.
+   - Confirme e registre a branch e o SHA analisados. Todas as etapas seguintes devem usar essa versão.
+
+2. **Executar o teste manual**
+   - Leia a descrição do PR via `gh` e extraia o roteiro, pré-requisitos, passos e resultados esperados.
+   - Prepare o ambiente necessário e execute o roteiro completo na versão confirmada. Registre passos, resultados observados e divergências por cenário.
+   - Se o roteiro estiver ausente, incompleto ou não puder ser executado, registre o que verificou e o impedimento. Não substitua o teste manual por análise de código ou testes automatizados; como esta etapa é obrigatória, interrompa a sequência e reporte a revisão como incompleta.
+
+3. **Revisar backend**
+   - Execute integralmente a skill `pr-review-backend`, fornecendo a URL ou o número do PR. Registre achados e evidências.
+
+4. **Revisar a qualidade dos testes**
+   - Somente após concluir a etapa backend, execute integralmente `test-quality-review`, com a URL ou o número do PR. Registre achados e evidências.
+
+5. **Analisar bugs e segurança**
+   - Somente após concluir a revisão de testes, execute integralmente `find-bugs` (`skills/third-party/sentry/find-bugs/`) sobre as mudanças da versão confirmada do PR.
+   - Siga seu `SKILL.md`, incluindo diff completo, mapeamento da superfície de ataque, verificações e auditoria final. Registre achados e evidências.
+
+6. **Avaliar criticamente os resultados**
+   - Avalie cada achado das três revisões e cada divergência observada no teste manual, verificando se há problema concreto e reproduzível ou risco fundamentado.
+   - Considere o escopo do PR, o comportamento da codebase e a cobertura efetiva dos testes. Registre impacto, condições de ocorrência e evidências.
+   - Classifique cada item como mantido ou descartado. Descarte itens especulativos, duplicados ou sem necessidade real de solução no contexto do PR e explique brevemente o motivo.
+
+7. **Preparar comentários inline**
+   - Se houver achados mantidos, execute `review-reply-comments` com a lista de achados e contexto técnico, incluindo trechos do diff e localizações verificadas.
+   - Produza um rascunho por achado mantido, identificando arquivo, linha, severidade e justificativa. Se não houver uma linha defensável, informe a limitação sem inventar localização.
+   - Não publique comentários nem interaja com threads do PR. Se nenhum achado for mantido, registre isso e dispense esta etapa.
+
+## Atualização do PR e condições de parada
+
+Antes de concluir, consulte `gh` novamente e compare o SHA mais recente do PR com o SHA analisado. Se o PR mudou, prepare a nova versão e repita o teste manual e as revisões especializadas nessa versão antes de concluir; resultados de SHAs diferentes não devem ser combinados como uma revisão concluída.
+
+Se uma etapa obrigatória não puder ser realizada por falta de acesso, dependências ou outro impedimento não resolvível, interrompa a sequência. Informe evidências, impedimento e trabalho pendente; não declare a revisão concluída. Não faça refatorações nem análises adicionais sem benefício direto para este fluxo.
+
+## Relatório final
+
+Apresente:
+
+- Link do PR, branch de origem e SHA analisado.
+- Resultado do teste manual por cenário.
+- Resumo das três revisões especializadas.
+- Achados mantidos e descartados, com evidências e justificativas.
+- Rascunhos inline para os achados mantidos, quando aplicável.
+- Limitações e etapas pendentes, se a revisão estiver incompleta.
+
+Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual completo tiver sido executado, as três revisões especializadas tiverem sido concluídas e todos os achados tiverem sido avaliados. Inclua um rascunho inline para cada achado mantido.

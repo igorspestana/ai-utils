@@ -13,7 +13,6 @@ Repositório para reunir prompts e agent skills curados e reutilizáveis para di
 ./
 ├─ README.md
 ├─ prompts/
-│  ├─ code-review.md
 │  ├─ generate-c4.md
 │  ├─ generate-implementation-plan.md
 │  └─ generate-rfc.md
@@ -26,7 +25,7 @@ Repositório para reunir prompts e agent skills curados e reutilizáveis para di
 ```
 
 - Coloque novos prompts diretamente em `prompts/<nome-do-prompt>.md`.
-- Coloque skills autorais dentro de `skills/<nome-da-skill>/` (ou em um grupo, como `skills/pr-review/`).
+- Coloque skills autorais dentro de `skills/<nome-da-skill>/` (ou em subpastas por domínio quando o grupo estiver ativo).
 - Coloque skills de terceiros em `skills/third-party/<autor>/<nome-da-skill>/` e registre a autoria e a origem neste README.
 - Use nomes de arquivo e pastas descritivos em `kebab-case` (ex.: `feature-spec-outline.md`, `pr-description/`).
 
@@ -54,13 +53,13 @@ Agent skills em `skills/` para fluxos de PR, review e handoff técnico. Skills a
 | --- | --- | --- |
 | PR Description | `skills/pr-description/` | Gera descrição técnica da branch (problema, solução, testes, resultados) |
 | PR Plan | `skills/pr-plan/` | Planeja divisão de feature/tarefa em PRs pequenos antes de implementar |
-| Branch Analyzer | `skills/pr-review/branch-analyzer/` | Documenta mudanças da branch em relação à base |
-| PR Reviewer | `skills/pr-review/pr-reviewer/` | Review técnico pré-merge com riscos e recomendações |
-| PR Review Orchestrator | `skills/pr-review/pr-review-orchestrator/` | Orquestra branch-analyzer + pr-reviewer ponta a ponta |
+| PR Review Pipeline | `skills/pr-review-pipeline/` | Orquestra teste manual, revisões especializadas e avaliação completa de um PR |
 | PR Review Backend | `skills/pr-review-backend/` | Review de PR backend com checklist e contexto via `gh` |
 | PR Review Frontend | `skills/pr-review-frontend/` | Review de PR frontend (UI/UX, a11y, responsividade) |
 | PR Splitter | `skills/pr-splitter/` | Divide branch grande já implementada em PRs menores |
 | Review Reply Comments | `skills/review-reply-comments/` | Rascunhos de comentários inline (Conventional Comments) |
+
+As skills antigas do fluxo `pr-review` estão arquivadas em `archive/deprecated/pr-review/` e não fazem parte do catálogo ativo. Use `skills/pr-review-pipeline/` para o fluxo atual.
 
 ### Skills de terceiros
 
