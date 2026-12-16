@@ -41,15 +41,16 @@ Execute as etapas na ordem descrita. Não inicie uma etapa enquanto a anterior n
    - Siga seu `SKILL.md`, incluindo diff completo, mapeamento da superfície de ataque, verificações e auditoria final. Registre achados e evidências.
 
 6. **Avaliar criticamente os resultados**
-   - Avalie cada achado das três revisões e cada divergência observada no teste manual, verificando se há problema concreto e reproduzível ou risco fundamentado.
-   - Considere o escopo do PR, o comportamento da codebase e a cobertura efetiva dos testes. Registre impacto, condições de ocorrência e evidências.
-   - Para cada achado candidato, verifique as mudanças dos PRs relacionados na pilha. Se outro PR já implementar uma solução que cobre o mesmo problema, não mantenha o apontamento como falha pendente deste PR; registre que ele está coberto pelo PR relacionado, com link e evidência. Se a solução estiver apenas descrita ou planejada, sem implementação verificável, não a trate como resolvida: registre essa condição e avalie o risco restante sem duplicar o contexto.
-   - Classifique cada item como mantido ou descartado. Descarte itens especulativos, duplicados ou sem necessidade real de solução no contexto do PR e explique brevemente o motivo.
+   - Reconstrua o contexto do PR — necessidade atendida, comportamento anterior, resultado esperado e fluxos afetados — consultando a descrição, issues e documentos vinculados, PRs relacionados na pilha, documentação relevante e o código dos componentes envolvidos. Use esse contexto tanto para avaliar os achados quanto para explicá-los ao desenvolvedor.
+   - Reúna todos os achados candidatos das três revisões especializadas e todas as divergências do teste manual. Avalie cada item comparando o comportamento apontado com o objetivo e o resultado esperado do PR, regras de negócio ou contratos relevantes, comportamento da codebase e cobertura efetiva dos testes. O contexto informa a avaliação, mas não substitui evidência de que o problema ou risco existe.
+   - Não omita candidatos: registre cada um no relatório, inclusive quando não for confirmado, for duplicado ou não justificar ação. Para cada item, indique a origem (revisão ou cenário manual), evidências, impacto e condições de ocorrência, e classifique a **validade** como `confirmado`, `parcial/inconclusivo`, `não comprovado`, `duplicado` ou `coberto por outro PR`.
+   - Classifique também a **relevância** separadamente: `alta` para impacto material em requisito central, segurança, dados ou fluxo crítico; `média` para impacto real limitado a condições ou cenários específicos; `baixa` para impacto pequeno e localizado; `não aplicável` quando o candidato não for comprovado ou for apenas duplicado. Explique brevemente cada classificação. Relevância mede o impacto caso o problema exista; não transforma um candidato não comprovado em achado confirmado.
+   - Para cada candidato, verifique as mudanças dos PRs relacionados na pilha. Se outro PR implementar uma solução que cobre o mesmo problema, mantenha o candidato no relatório como `coberto por outro PR`, sem apresentá-lo como falha pendente deste PR. Informe o link do PR que contém a solução e sua localização precisa: arquivo e linha ou trecho do diff; inclua commit ou referência equivalente se isso ajudar a localizar a mudança. Confirme a localização no diff desse PR. Se a solução estiver apenas descrita ou planejada, sem implementação verificável, registre-a como não resolvida e avalie o risco restante.
 
 7. **Preparar comentários inline**
-   - Se houver achados mantidos, execute `review-reply-comments` com a lista de achados e contexto técnico, incluindo trechos do diff e localizações verificadas.
-   - Produza um rascunho por achado mantido, identificando arquivo, linha, severidade e justificativa. Se não houver uma linha defensável, informe a limitação sem inventar localização.
-   - Não publique comentários nem interaja com threads do PR. Se nenhum achado for mantido, registre isso e dispense esta etapa.
+   - Se houver achados confirmados e acionáveis, execute `review-reply-comments` somente para esses itens, fornecendo contexto técnico, trechos do diff e localizações verificadas.
+   - Produza um rascunho por achado confirmado e acionável, identificando arquivo, linha, severidade e justificativa. Se não houver uma linha defensável, informe a limitação sem inventar localização.
+   - Não publique comentários durante a revisão. Se não houver achados confirmados e acionáveis, registre isso e dispense esta etapa; mantenha os demais candidatos no relatório com suas classificações.
 
 ## Atualização do PR e condições de parada
 
@@ -63,17 +64,20 @@ Apresente:
 
 - Link do PR, branch de origem e SHA analisado.
 - Se o PR faz parte de uma pilha, o mapa dos PRs relacionados, suas relações e estados; se não encontrar outros PRs na pilha, registre isso.
-- Uma explicação objetiva e didática da mudança, em passos curtos e encadeados (baby steps), cobrindo:
-  1. qual mudança ou capacidade o PR oferece;
-  2. o que foi alterado para entregar essa mudança;
-  3. como as alterações funcionam na prática;
-  4. qual estratégia de implementação foi usada e por que ela se encaixa no contexto observado.
+- Uma explicação contextual, objetiva e didática da mudança, em passos curtos e encadeados (baby steps), cobrindo:
+  1. o problema ou necessidade que motivou o PR e o cenário em que aparece;
+  2. o contexto relevante do sistema: componentes e fluxos envolvidos, comportamento anterior e impacto para usuários ou outros sistemas;
+  3. qual mudança ou capacidade o PR oferece;
+  4. o que foi alterado e como essas alterações funcionam na prática;
+  5. qual estratégia de implementação foi usada e por que ela se encaixa no contexto observado.
 - Resultado do teste manual por cenário.
 - Resumo das três revisões especializadas.
-- Achados mantidos e descartados, com evidências e justificativas; identifique os achados cobertos por outros PRs da pilha e referencie esses PRs.
-- Rascunhos inline para os achados mantidos, quando aplicável.
+- Todos os achados candidatos, sem omissões, com origem, validade, relevância, evidências e justificativas; para cada candidato coberto por outro PR, inclua o link desse PR e o arquivo e linha ou trecho do diff onde a solução foi implementada.
+- Rascunhos inline somente para achados confirmados e acionáveis, quando aplicável.
 - Limitações e etapas pendentes, se a revisão estiver incompleta.
 
-Escreva essa explicação com linguagem simples, objetiva e progressiva, explicando siglas ou conceitos específicos quando forem necessários. Baseie-a na descrição do PR e no diff; diferencie fatos observados de inferências e declare quando não houver evidência suficiente para identificar a estratégia adotada. Apresente-a além dos achados, sem misturar a explicação funcional com a avaliação crítica.
+O objetivo da explicação contextual é dar ao desenvolvedor o pano de fundo necessário para julgar se os achados gerados fazem sentido, mesmo quando ele não conhece todo o contexto do PR. Ela também deve deixar visível qual comportamento esperado e quais requisitos foram usados pela skill ao avaliar cada achado. Consulte a descrição do PR, issues e documentos vinculados, PRs relacionados na pilha, documentação relevante do repositório e o código dos componentes e fluxos afetados; não dependa apenas do resumo escrito pelo autor. Escreva com linguagem simples, objetiva e progressiva, explicando siglas ou conceitos específicos quando necessário. Baseie as afirmações em evidências, diferencie fatos observados de inferências e declare quando o contexto ou a estratégia não puderem ser confirmados. Apresente primeiro o contexto e depois os achados com suas avaliações, de modo que o desenvolvedor possa conferir se o julgamento é coerente.
 
-Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual tiver sido executado ou a etapa tiver sido registrada como pulada por ausência de roteiro, as três revisões especializadas tiverem sido concluídas e todos os achados tiverem sido avaliados. Inclua um rascunho inline para cada achado mantido.
+Se houver rascunhos inline, termine o relatório perguntando: `Quer que eu publique estes rascunhos como comentários inline nos PRs correspondentes?` Aguarde a resposta do usuário e não publique nada antes de uma confirmação explícita. Se o usuário confirmar, publique somente os rascunhos apresentados, nos PRs e localizações correspondentes; se não confirmar, não publique.
+
+Declare a revisão concluída somente quando o código analisado corresponder ao SHA mais recente confirmado, o teste manual tiver sido executado ou a etapa tiver sido registrada como pulada por ausência de roteiro, as três revisões especializadas tiverem sido concluídas e todos os candidatos tiverem validade e relevância classificadas. Inclua um rascunho inline para cada achado confirmado e acionável.
